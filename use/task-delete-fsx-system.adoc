@@ -4,7 +4,7 @@ permalink: use/task-delete-fsx-system.html
 keywords: file system, delete file system, file system deletion 
 summary: Per eliminare un file system dalla NetApp Console, è necessario prima eliminare tutti i volumi, le VM di archiviazione o le relazioni di replicazione associati al file system. 
 ---
-= Elimina un file system FSx per ONTAP
+= Elimina un file system Amazon FSx for NetApp ONTAP
 :allow-uri-read: 
 :icons: font
 :imagesdir: ../media/

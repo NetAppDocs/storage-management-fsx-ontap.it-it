@@ -4,7 +4,7 @@ permalink: use/task-create-fsx-system.html
 keywords: Amazon FSx for NetApp ONTAP, fsx, volumes, create system, delete system, access key, secret key, region, working environment, availability zones, discover, storage capacity, iops, throughput, security group, security, NetApp Console 
 summary: Crea o scopri un FSx per file system ONTAP per aggiungere e gestire volumi e servizi dati aggiuntivi dalla NetApp Console. 
 ---
-= Creare o scoprire un file system FSx per ONTAP
+= Crea o individua un Amazon FSx for NetApp ONTAP file system
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
