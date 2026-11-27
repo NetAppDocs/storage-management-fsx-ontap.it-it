@@ -97,7 +97,7 @@ Durante la migrazione, i client accedono ai dati dal file system ONTAP. Dopo il 
 *** Ripristino di emergenza a caldo: garantisce elevata disponibilità e rapido ripristino di emergenza per carichi di lavoro critici
 *** Ripristino di emergenza a freddo o in archivio:
 +
-**** Ripristino di emergenza a freddo: utilizza obiettivi di tempo di ripristino (RTO) e oggetti di punto di ripristino (RPO) più lunghi per ridurre i costi
+**** Disaster recovery a freddo: utilizza obiettivi di tempo di ripristino (RTO) e obiettivi di punto di ripristino (RPO) più lunghi per ridurre i costi
 **** Archivio: replica i dati per l'archiviazione a lungo termine e la conformità
 
 
@@ -126,11 +126,11 @@ Quando i nomi delle storage VM di origine e di destinazione sono identici, creia
 _Bilanciato (Automatico)_ è il criterio di tiering predefinito quando crei un volume usando la console di Workload Factory. Per ulteriori informazioni sui criteri di tiering dei volumi, consulta link:https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/volume-storage-capacity.html#data-tiering-policy["Capacità di archiviazione del volume"^] nella documentazione di AWS FSx for NetApp ONTAP. Nota che Workload Factory usa nomi basati sui casi d'uso nella console di Workload Factory per i criteri di tiering e include i nomi dei criteri di tiering di FSx for ONTAP tra parentesi.
 
 +
-Se hai selezionato il caso d'uso di migrazione, Workload Factory sceglie automaticamente di copiare la policy di suddivisione in livelli del volume di origine nel volume di destinazione.  È possibile deselezionare la copia del criterio di suddivisione in livelli e selezionare un criterio di suddivisione in livelli che si applichi al volume selezionato per la replica.
+Se hai selezionato il caso d'uso di migrazione, Workload Factory seleziona automaticamente l'opzione per copiare il criterio di tiering del volume di origine nel volume di destinazione. Puoi deselezionare l'opzione per copiare il criterio di tiering e selezionarne uno da applicare al volume selezionato per la replica.
 
 .. *Velocità di trasferimento massima*: seleziona *Limitata* e inserisci il limite massimo di trasferimento in MB/s.  In alternativa, seleziona *Illimitato*.
 +
-Senza limiti, le prestazioni della rete e delle applicazioni potrebbero diminuire.  In alternativa, consigliamo una velocità di trasferimento illimitata per FSx per i file system ONTAP per carichi di lavoro critici, ad esempio quelli utilizzati principalmente per il ripristino di emergenza.
+Senza un limite, le prestazioni di rete e delle applicazioni potrebbero diminuire. Tuttavia, per i file system FSx for ONTAP, ti consigliamo una velocità di trasferimento illimitata per i carichi di lavoro critici, ad esempio quelli utilizzati principalmente per il disaster recovery.
 
 
 
@@ -163,7 +163,7 @@ NOTE: Per la conservazione a lungo termine sono necessarie etichette corrisponde
 *** *Criteri di snapshot*: nella tabella, seleziona la frequenza dei criteri di snapshot e il numero di copie da conservare.  È possibile selezionare più di un criterio snapshot.
 
 
-.. *Punto di accesso S3*: facoltativamente, collega un punto di accesso S3 per accedere ai dati del file system FSx for ONTAP residenti su volumi NFS o SMB/CIFS tramite le API AWS S3. È supportato solo il tipo di accesso ai file. Fornire i seguenti dettagli:
+.. *Punto di accesso S3*: facoltativamente, collega un punto di accesso S3 per accedere ai dati del file system FSx for ONTAP residenti su volumi NFS o SMB/CIFS tramite le API AWS S3. È supportato solo il tipo di accesso ai file. Fornisci i seguenti dettagli:
 +
 *** *Nome punto di accesso S3*: Inserisci il nome del punto di accesso S3.
 *** *Utente*: Seleziona un utente esistente con accesso al volume o crea un nuovo utente.
@@ -258,7 +258,11 @@ Rivedi questi requisiti prima di iniziare.
 . Da *FSx for ONTAP*, seleziona il file system che contiene il volume o i volumi da replicare.
 . Seleziona la scheda *Replication relationships*.
 . Nella tabella Relazioni di replicazione, seleziona la relazione di replicazione su cui eseguire il cutover, quindi seleziona *Cut over replication*.
-. Rivedere le informazioni nella finestra di dialogo Cut over replication e quindi digitare _cut over_ per confermare.
+. Completa i passaggi per testare il cutover e poi esegui il cutover.
++
+Se chiudi la finestra di dialogo durante il processo, puoi controllare lo *stato della migrazione SVM* dalla scheda *relazioni di replica* e continuare l'operazione di cutover quando sei pronto.
+
+. Esamina le informazioni nella finestra di dialogo Cut over replication, quindi digita _cut over_ per completare il processo.
 
 
 . Seleziona *cutover*.

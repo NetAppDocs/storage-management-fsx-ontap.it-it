@@ -96,7 +96,7 @@ Se l'utente fornito non è l'utente fsxadmin e in seguito è necessario reimpost
 ... *Nome NetBIOS del server SMB*: immettere il nome NetBIOS del server SMB dell'oggetto computer Active Directory da creare per la VM di archiviazione.  Questo è il nome di questa VM di archiviazione in Active Directory.
 ... *Nome utente*: immettere il nome utente dell'account di servizio nella Active Directory esistente.
 +
-Non includere un prefisso o un suffisso di dominio.  Per `EXAMPLE\ADMIN` , utilizzo `ADMIN` .
+Non includere un prefisso o un suffisso di dominio. Per `EXAMPLE\ADMIN`, usa `ADMIN`.
 
 ... *Password*: Inserisci la password per l'account di servizio.
 ... *Unità organizzativa*: facoltativamente, immettere il nome dell'unità organizzativa in cui si intende creare l'account computer per FSx per ONTAP.  L'OU è il nome del percorso distinto dell'unità organizzativa a cui si desidera unire il file system.
@@ -174,8 +174,8 @@ Con la creazione avanzata puoi impostare tutte le opzioni di configurazione, tra
 .. *Capacità di elaborazione per coppia HA*: seleziona la capacità di elaborazione per numero di coppie HA. I file system di prima generazione supportano solo una coppia HA.
 .. *IOPS forniti*: selezionare una delle seguenti opzioni:
 +
-*** *Automatico*: per l'impostazione automatica, per ogni GiB creato vengono aggiunti 3 IOPS.
-*** *Provisioning utente*: per il provisioning utente, immettere il valore IOPS.
+*** *Automatico*: Aggiunge 3 IOPS per ogni GiB creato.
+*** *Fornito dall'utente*: Inserisci il valore IOPS.
 
 
 .. * Credenziali ONTAP *: Facoltativo. Inserisci il tuo nome utente e la tua password ONTAP . La password può essere impostata subito o in un secondo momento.
@@ -190,7 +190,7 @@ Se l'utente fornito non è l'utente fsxadmin e in seguito è necessario reimpost
 ... *Nome NetBIOS del server SMB*: immettere il nome NetBIOS del server SMB dell'oggetto computer Active Directory da creare per la VM di archiviazione.  Questo è il nome di questa VM di archiviazione in Active Directory.
 ... *Nome utente*: immettere il nome utente dell'account di servizio nella Active Directory esistente.
 +
-Non includere un prefisso o un suffisso di dominio.  Per `EXAMPLE\ADMIN` , utilizzo `ADMIN` .
+Non includere un prefisso o un suffisso di dominio. Per `EXAMPLE\ADMIN`, usa `ADMIN`.
 
 ... *Password*: Inserisci la password per l'account di servizio.
 ... *Unità organizzativa*: facoltativamente, immettere il nome dell'unità organizzativa in cui si intende creare l'account computer per FSx per ONTAP.  L'OU è il nome del percorso distinto dell'unità organizzativa a cui si desidera unire il file system.
